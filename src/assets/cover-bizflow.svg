@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F2EE"/>
+      <stop offset="1" stop-color="#E7E0D7"/>
+    </linearGradient>
+    <filter id="cardShadow" x="38" y="48" width="760" height="510" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#181818" flood-opacity="0.11"/>
+    </filter>
+    <filter id="phoneShadow" x="620" y="96" width="290" height="510" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#181818" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="960" height="640" fill="url(#bg)"/>
+  <circle cx="820" cy="140" r="180" fill="#FF6B00" fill-opacity="0.09"/>
+
+  <!-- Desktop Process Board -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="72" width="700" height="460" rx="22" fill="#FFFFFF" stroke="#E5DFD7" stroke-width="1.5"/>
+  </g>
+
+  <!-- Header -->
+  <rect x="64" y="72" width="700" height="60" rx="22" fill="#FAF8F5"/>
+  <rect x="64" y="110" width="700" height="22" fill="#FAF8F5"/>
+  <line x1="64" y1="132" x2="764" y2="132" stroke="#EAE4DC"/>
+  <circle cx="102" cy="102" r="13" fill="#FF6B00"/>
+  <path d="M97 102h10m0 0l-3.5-3.5m3.5 3.5l-3.5 3.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="128" y="108" fill="#181818" font-family="system-ui, sans-serif" font-size="18" font-weight="800">BizFlow</text>
+  <rect x="210" y="90" width="124" height="24" rx="12" fill="#F5F2EE"/>
+  <text x="272" y="106" fill="#57534E" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Sequence View</text>
+
+  <!-- Swimlanes -->
+  <text x="150" y="176" fill="#181818" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">CLIENT</text>
+  <text x="330" y="176" fill="#181818" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">ORCHESTRATOR</text>
+  <text x="510" y="176" fill="#181818" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">DATABASE</text>
+
+  <line x1="150" y1="194" x2="150" y2="496" stroke="#D6CEC4" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="330" y1="194" x2="330" y2="496" stroke="#D6CEC4" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="510" y1="194" x2="510" y2="496" stroke="#D6CEC4" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- Sequence Arrows -->
+  <line x1="158" y1="238" x2="322" y2="238" stroke="#181818" stroke-width="2.5"/>
+  <path d="M314 232l8 6-8 6" stroke="#181818" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="238" r="14" fill="#181818"/>
+  <text x="150" y="242" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">1</text>
+  <rect x="192" y="212" width="96" height="20" rx="6" fill="#F5F2EE"/>
+  <text x="240" y="226" fill="#57534E" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">POST Event</text>
+
+  <line x1="338" y1="312" x2="502" y2="312" stroke="#FF6B00" stroke-width="2.5"/>
+  <path d="M494 306l8 6-8 6" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="330" cy="312" r="14" fill="#FF6B00"/>
+  <text x="330" y="316" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">2</text>
+  <rect x="372" y="286" width="96" height="20" rx="6" fill="#FFF0E5"/>
+  <text x="420" y="300" fill="#E55D00" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Persist Tx</text>
+
+  <line x1="502" y1="386" x2="338" y2="386" stroke="#181818" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <path d="M346 380l-8 6 8 6" stroke="#181818" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="510" cy="386" r="14" fill="#22C55E"/>
+  <text x="510" y="390" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">3</text>
+  <rect x="372" y="360" width="96" height="20" rx="6" fill="#F5F2EE"/>
+  <text x="420" y="374" fill="#57534E" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Committed</text>
+
+  <line x1="322" y1="458" x2="158" y2="458" stroke="#FF6B00" stroke-width="2.5"/>
+  <path d="M166 452l-8 6 8 6" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="330" cy="458" r="14" fill="#181818"/>
+  <text x="330" y="462" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">4</text>
+  <rect x="192" y="432" width="96" height="20" rx="6" fill="#FFF0E5"/>
+  <text x="240" y="446" fill="#E55D00" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">200 OK</text>
+
+  <!-- Mobile Mockup Overlapping Right -->
+  <g filter="url(#phoneShadow)">
+    <rect x="650" y="114" width="244" height="470" rx="34" fill="#181818" stroke="#333333" stroke-width="2"/>
+    <rect x="664" y="128" width="216" height="442" rx="24" fill="#F5F2EE"/>
+    <rect x="734" y="138" width="76" height="16" rx="8" fill="#181818"/>
+
+    <!-- Mobile App Cards -->
+    <text x="684" y="188" fill="#181818" font-family="system-ui, sans-serif" font-size="15" font-weight="800">Process Steps</text>
+
+    <rect x="682" y="206" width="180" height="74" rx="14" fill="#FFFFFF" stroke="#FF6B00" stroke-width="1.5"/>
+    <circle cx="708" cy="236" r="12" fill="#FF6B00"/>
+    <text x="708" y="240" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">1</text>
+    <rect x="730" y="226" width="108" height="8" rx="4" fill="#181818"/>
+    <rect x="730" y="242" width="84" height="6" rx="3" fill="#CFC8BE"/>
+    <rect x="730" y="256" width="52" height="12" rx="6" fill="#FFF0E5"/>
+
+    <rect x="682" y="294" width="180" height="74" rx="14" fill="#FFFFFF" stroke="#E5DFD7"/>
+    <circle cx="708" cy="324" r="12" fill="#181818"/>
+    <text x="708" y="328" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">2</text>
+    <rect x="730" y="314" width="102" height="8" rx="4" fill="#181818"/>
+    <rect x="730" y="330" width="90" height="6" rx="3" fill="#CFC8BE"/>
+    <rect x="730" y="344" width="60" height="12" rx="6" fill="#F5F2EE"/>
+
+    <rect x="682" y="382" width="180" height="74" rx="14" fill="#FFFFFF" stroke="#E5DFD7"/>
+    <circle cx="708" cy="412" r="12" fill="#22C55E"/>
+    <text x="708" y="416" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">3</text>
+    <rect x="730" y="402" width="96" height="8" rx="4" fill="#181818"/>
+    <rect x="730" y="418" width="76" height="6" rx="3" fill="#CFC8BE"/>
+    <rect x="730" y="432" width="58" height="12" rx="6" fill="#F5F2EE"/>
+
+    <rect x="682" y="482" width="180" height="62" rx="16" fill="#181818"/>
+    <text x="772" y="510" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle">PostgreSQL + Drizzle</text>
+    <text x="772" y="528" fill="#FF6B00" font-family="system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle">MOBILE-FIRST DOCS</text>
+  </g>
+</svg>

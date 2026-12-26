@@ -2,62 +2,150 @@ import { PERSONAL_INFO } from '../data/personal';
 
 export default function Hero() {
     return (
-        <header className="pt-28 pb-12 md:pt-40 md:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-            {/* Background blobs */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 pointer-events-none">
-                <div className="absolute top-20 left-10 w-48 md:w-72 h-48 md:h-72 bg-blue-100 dark:bg-blue-900/20 rounded-full blur-3xl opacity-50 mix-blend-multiply dark:mix-blend-normal animate-pulse-slow" />
-                <div className="absolute top-40 right-10 w-56 md:w-80 h-56 md:h-80 bg-indigo-100 dark:bg-indigo-900/20 rounded-full blur-3xl opacity-50 mix-blend-multiply dark:mix-blend-normal animate-pulse-slow anim-delay-100" />
-            </div>
+        <section
+            id="home"
+            tabIndex={-1}
+            className="relative bg-cream pt-28 sm:pt-32 md:pt-32 pb-0 overflow-x-clip"
+        >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+                {/* Eyebrow Badge */}
+                <div className="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-cream-border shadow-xs mb-6 md:mb-8 max-w-[92vw] text-center">
+                    <span className="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                    <span className="text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted leading-snug">
+                        {PERSONAL_INFO.eyebrow}
+                    </span>
+                </div>
 
-            <div className="max-w-4xl mx-auto text-center">
-                {/* Profile picture */}
-                <div className="relative inline-block mb-6 md:mb-8 group animate-float">
-                    <div className="absolute inset-0 bg-gradient-to-tr from-primary to-indigo-500 rounded-full opacity-75 blur-md group-hover:blur-lg transition-all duration-500" />
-                    <img
-                        alt="Adam Syahputra"
-                        className="relative w-28 h-28 md:w-40 md:h-40 rounded-full border-4 border-white dark:border-slate-800 object-cover object-top shadow-xl transform transition-transform duration-500 group-hover:scale-105"
-                        src={PERSONAL_INFO.profilePic}
+                {/* Editorial Layered Stage */}
+                <div className="relative w-full min-h-[430px] sm:min-h-[520px] md:min-h-[600px] lg:min-h-[650px] flex items-end justify-center">
+                    {/* Architectural Corner Brackets Framing the Hero Stage */}
+                    <span
+                        aria-hidden="true"
+                        className="absolute top-2 left-0 w-6 h-6 sm:w-8 sm:h-8 border-t-2 border-l-2 border-accent/65 pointer-events-none z-10"
                     />
-                </div>
+                    <span
+                        aria-hidden="true"
+                        className="absolute top-2 right-0 w-6 h-6 sm:w-8 sm:h-8 border-t-2 border-r-2 border-charcoal/20 pointer-events-none z-10"
+                    />
+                    <span
+                        aria-hidden="true"
+                        className="absolute bottom-10 left-0 w-6 h-6 sm:w-8 sm:h-8 border-b-2 border-l-2 border-charcoal/20 pointer-events-none z-10"
+                    />
+                    <span
+                        aria-hidden="true"
+                        className="absolute bottom-10 right-0 w-6 h-6 sm:w-8 sm:h-8 border-b-2 border-r-2 border-accent/65 pointer-events-none z-10"
+                    />
 
-                <div className="animate-fade-in-up">
-                    <h1 className="text-3xl sm:text-4xl md:text-6xl font-[Playfair_Display] font-bold text-heading-light dark:text-heading-dark mb-3 md:mb-4 tracking-tight">
-                        {PERSONAL_INFO.name}
-                    </h1>
-                    <p className="text-base md:text-xl text-slate-500 dark:text-slate-400 mb-5 md:mb-6 font-light px-2">
-                        {PERSONAL_INFO.title}
-                    </p>
+                    {/* Subtle Giant ">_" Terminal Watermark */}
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 360 220"
+                        className="absolute left-[43%] sm:left-[43%] md:left-[44%] -translate-x-1/2 bottom-[6%] sm:bottom-[6%] md:bottom-[7%] w-[310px] sm:w-[460px] md:w-[560px] lg:w-[640px] h-auto text-accent/35 z-0 pointer-events-none select-none"
+                        fill="none"
+                    >
+                        <path
+                            d="M16 74L98 128L16 182"
+                            stroke="currentColor"
+                            strokeWidth="11"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                        <path
+                            d="M236 182H346"
+                            stroke="currentColor"
+                            strokeWidth="11"
+                            strokeLinecap="round"
+                        />
+                    </svg>
 
-                    {/* Contact pills */}
-                    <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-2 sm:gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-8 md:mb-10 px-2">
-                        <span className="flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary/50 hover:shadow-md transition-all duration-300">
-                            <i className="far fa-envelope text-primary" /> {PERSONAL_INFO.email}
-                        </span>
-                        <span className="flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary/50 hover:shadow-md transition-all duration-300">
-                            <i className="fas fa-phone-alt text-primary" /> {PERSONAL_INFO.phone}
-                        </span>
-                        <span className="flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700 hover:border-primary/50 hover:shadow-md transition-all duration-300">
-                            <i className="fas fa-map-marker-alt text-primary" /> {PERSONAL_INFO.location}
-                        </span>
+                    {/* Layer 1: Solid Charcoal Display Typography Behind Portrait */}
+                    <div className="absolute inset-x-0 top-[44%] sm:top-[35%] md:top-[28%] lg:top-[26%] z-10 pointer-events-none select-none flex flex-col items-center">
+                        <h1 className="hero-display text-[clamp(1.85rem,8.2vw,7.8rem)] font-extrabold leading-[0.92] tracking-[-0.03em] uppercase text-charcoal text-center whitespace-nowrap">
+                            <span className="block">{PERSONAL_INFO.heroLine1}</span>
+                            <span className="block mt-1">{PERSONAL_INFO.heroLine2}</span>
+                        </h1>
                     </div>
 
-                    {/* CTA buttons */}
-                    <div className="flex flex-wrap justify-center gap-2 sm:gap-3 px-2">
-                        <a className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-primary hover:bg-blue-600 text-white text-sm sm:text-base font-medium shadow-lg shadow-blue-500/30 transition-all duration-300 hover:scale-105 hover:-translate-y-1 flex items-center gap-2" href={`mailto:${PERSONAL_INFO.email}`}>
-                            <i className="far fa-paper-plane" /> Contact Me
-                        </a>
-                        <a className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0077b5] hover:bg-[#006097] text-white text-sm sm:text-base font-medium shadow-lg shadow-blue-800/20 transition-all duration-300 hover:scale-105 hover:-translate-y-1 flex items-center gap-2" href={PERSONAL_INFO.links.linkedin} target="_blank" rel="noopener noreferrer">
-                            <i className="fab fa-linkedin" /> LinkedIn
-                        </a>
-                        <a className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#333] hover:bg-black text-white text-sm sm:text-base font-medium shadow-lg shadow-gray-800/20 transition-all duration-300 hover:scale-105 hover:-translate-y-1 flex items-center gap-2" href={PERSONAL_INFO.links.github} target="_blank" rel="noopener noreferrer">
-                            <i className="fab fa-github" /> GitHub
-                        </a>
-                        <a className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-orange-500 hover:from-pink-600 hover:to-orange-600 text-white text-sm sm:text-base font-medium shadow-lg shadow-pink-500/30 transition-all duration-300 hover:scale-105 hover:-translate-y-1 flex items-center gap-2" href={PERSONAL_INFO.links.instagram} target="_blank" rel="noopener noreferrer">
-                            <i className="fab fa-instagram" /> Instagram
-                        </a>
+                    {/* Layer 2: Swapped Studio B&W Cutout Portrait (LCP Image) */}
+                    <img
+                        src={PERSONAL_INFO.heroPortrait}
+                        alt={PERSONAL_INFO.name}
+                        width={726}
+                        height={1100}
+                        fetchPriority="high"
+                        decoding="sync"
+                        className="relative z-20 h-[390px] sm:h-[485px] md:h-[575px] lg:h-[635px] w-auto object-contain object-bottom select-none drop-shadow-[0_14px_30px_rgba(0,0,0,0.14)]"
+                    />
+
+                    {/* Layer 3: White Outline Stroke Overlay Aligned Pixel-for-Pixel */}
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-[44%] sm:top-[35%] md:top-[28%] lg:top-[26%] z-30 pointer-events-none select-none flex flex-col items-center"
+                    >
+                        <div className="hero-display text-[clamp(1.85rem,8.2vw,7.8rem)] font-extrabold leading-[0.92] tracking-[-0.03em] uppercase text-center whitespace-nowrap hero-text-stroke">
+                            <span className="block">{PERSONAL_INFO.heroLine1}</span>
+                            <span className="block mt-1">{PERSONAL_INFO.heroLine2}</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </header>
+
+            {/* Seam-Straddling Circular Scroll Down Badge */}
+            <a
+                href="#about"
+                aria-label="Scroll down to About section"
+                className="group absolute left-1/2 -translate-x-1/2 -bottom-12 z-40 w-24 h-24 rounded-full bg-charcoal shadow-[0_12px_28px_rgba(0,0,0,0.3)] flex items-center justify-center transition-transform duration-300 hover:scale-105"
+            >
+                <svg
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                    className="w-full h-full spin-slow"
+                >
+                    <defs>
+                        <path
+                            id="scrollTextPath"
+                            d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                        />
+                    </defs>
+                    <text
+                        fill="#F5F2EE"
+                        fontSize="8.8"
+                        fontWeight="700"
+                        letterSpacing="2.4"
+                    >
+                        <textPath href="#scrollTextPath" startOffset="0%">
+                            SCROLL DOWN · SCROLL DOWN ·
+                        </textPath>
+                    </text>
+                </svg>
+
+                {/* Inner Orange Circle with Mouse / Arrow Icon */}
+                <span
+                    aria-hidden="true"
+                    className="absolute w-11 h-11 rounded-full bg-accent group-hover:bg-accent-hover flex items-center justify-center transition-colors"
+                >
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 text-white" fill="none">
+                        <rect
+                            x="7"
+                            y="3"
+                            width="10"
+                            height="18"
+                            rx="5"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                        />
+                        <line
+                            x1="12"
+                            y1="7.5"
+                            x2="12"
+                            y2="11.5"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                        />
+                    </svg>
+                </span>
+            </a>
+        </section>
     );
 }

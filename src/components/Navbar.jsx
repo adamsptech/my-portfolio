@@ -1,107 +1,157 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
+import { Menu, X } from 'lucide-react';
 import { PERSONAL_INFO, NAV_ITEMS } from '../data/personal';
+import BrandMark from './BrandMark';
 
-export default function Navbar({ isDark, toggleDark }) {
+export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState("");
+    const [isScrolled, setIsScrolled] = useState(false);
 
     useEffect(() => {
-        const sectionIds = NAV_ITEMS.map((item) => item.id);
-        const observers = [];
-
-        sectionIds.forEach((id) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-
-            const observer = new IntersectionObserver(
-                ([entry]) => {
-                    if (entry.isIntersecting) setActiveSection(id);
-                },
-                { threshold: 0.3, rootMargin: "-80px 0px -40% 0px" }
-            );
-            observer.observe(el);
-            observers.push(observer);
-        });
-
-        return () => observers.forEach((o) => o.disconnect());
+        const onScroll = () => setIsScrolled(window.scrollY > 12);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const scrollToSection = useCallback((sectionId) => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        setIsMenuOpen(false);
+    useEffect(() => {
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') setIsMenuOpen(false);
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, []);
+
+    useEffect(() => {
+        const navLinks = Array.from(
+            document.querySelectorAll('nav .nav-scrollspy a[href^="#"]')
+        );
+        if (navLinks.length === 0) return;
+
+        const sections = NAV_ITEMS.map((item) =>
+            document.getElementById(item.id)
+        ).filter(Boolean);
+
+        const updateActive = () => {
+            const probeY = window.scrollY + Math.min(window.innerHeight * 0.35, 280);
+            let activeId = sections[0]?.id || 'home';
+
+            for (const section of sections) {
+                if (section.offsetTop <= probeY) {
+                    activeId = section.id;
+                }
+            }
+
+            // Ensure Contact activates cleanly near the very bottom of the page
+            const atBottom =
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 40;
+            if (atBottom && sections.length > 0) {
+                activeId = sections[sections.length - 1].id;
+            }
+
+            navLinks.forEach((link) => {
+                const isActive = link.getAttribute('href') === `#${activeId}`;
+                link.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+        };
+
+        updateActive();
+        window.addEventListener('scroll', updateActive, { passive: true });
+        window.addEventListener('resize', updateActive, { passive: true });
+        return () => {
+            window.removeEventListener('scroll', updateActive);
+            window.removeEventListener('resize', updateActive);
+        };
     }, []);
 
     return (
-        <nav className="fixed w-full z-50 bg-bg-light/80 dark:bg-bg-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-20">
-                    <span className="font-[Playfair_Display] font-bold text-2xl text-heading-light dark:text-heading-dark tracking-tight hover:text-primary transition-colors cursor-pointer">
-                        Adam S.
+        <header
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+                isScrolled
+                    ? 'bg-cream/95 backdrop-blur-md border-b border-cream-border shadow-[0_1px_12px_rgba(24,24,24,0.05)]'
+                    : 'bg-cream/85 backdrop-blur-sm border-b border-transparent'
+            }`}
+        >
+            <nav
+                aria-label="Primary navigation"
+                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
+            >
+                {/* Brand Mark */}
+                <a
+                    href="#home"
+                    className="flex items-center gap-2.5 group shrink-0"
+                    onClick={() => setIsMenuOpen(false)}
+                >
+                    <BrandMark />
+                    <span className="text-xl font-extrabold tracking-tight text-charcoal">
+                        {PERSONAL_INFO.shortName}
                     </span>
+                </a>
 
-                    <div className="hidden md:flex space-x-8 items-center">
-                        {NAV_ITEMS.map((item) => (
-                            <button
-                                key={item.id}
-                                onClick={() => scrollToSection(item.id)}
-                                className={`text-sm font-medium transition-colors relative group ${activeSection === item.id ? "text-primary" : "hover:text-primary"
-                                    }`}
-                            >
-                                {item.label}
-                                <span className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${activeSection === item.id ? "w-full" : "w-0 group-hover:w-full"
-                                    }`} />
-                            </button>
-                        ))}
-                        <button
-                            aria-label="Toggle Dark Mode"
-                            className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-                            onClick={toggleDark}
+                {/* Desktop Nav Links */}
+                <div className="nav-scrollspy hidden md:flex items-center gap-7 lg:gap-8">
+                    {NAV_ITEMS.map((item) => (
+                        <a
+                            key={item.id}
+                            href={`#${item.id}`}
+                            className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted hover:text-charcoal transition-colors"
                         >
-                            {isDark ? (
-                                <i className="fas fa-sun text-yellow-400" />
-                            ) : (
-                                <i className="fas fa-moon text-slate-600" />
-                            )}
-                        </button>
-                    </div>
-
-                    {/* Mobile toggle */}
-                    <button
-                        className="md:hidden p-2 text-heading-light dark:text-heading-dark"
-                        onClick={() => setIsMenuOpen((v) => !v)}
-                        aria-label="Toggle menu"
-                    >
-                        <i className={`fas ${isMenuOpen ? "fa-times" : "fa-bars"} text-xl`} />
-                    </button>
+                            {item.label}
+                        </a>
+                    ))}
                 </div>
-            </div>
 
-            {/* Mobile menu */}
+                {/* Desktop CTA */}
+                <div className="hidden md:flex items-center shrink-0">
+                    <a
+                        href="#contact"
+                        className="px-5 py-2.5 rounded-sm bg-charcoal text-cream text-xs font-bold uppercase tracking-[0.12em] hover:bg-accent transition-colors duration-200"
+                    >
+                        Let&apos;s Talk
+                    </a>
+                </div>
+
+                {/* Mobile Hamburger */}
+                <button
+                    type="button"
+                    aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                    aria-expanded={isMenuOpen}
+                    aria-controls="mobile-nav"
+                    onClick={() => setIsMenuOpen((v) => !v)}
+                    className="md:hidden p-2 rounded-lg text-charcoal hover:bg-cream-muted transition-colors"
+                >
+                    {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                </button>
+            </nav>
+
+            {/* Mobile Drawer */}
             {isMenuOpen && (
-                <div className="md:hidden bg-bg-light dark:bg-bg-dark border-t border-slate-200 dark:border-slate-800">
-                    <div className="px-4 py-3 space-y-1">
+                <div
+                    id="mobile-nav"
+                    className="md:hidden bg-cream border-t border-cream-border px-4 py-4 shadow-lg"
+                >
+                    <div className="flex flex-col space-y-1">
                         {NAV_ITEMS.map((item) => (
-                            <button
+                            <a
                                 key={item.id}
-                                onClick={() => scrollToSection(item.id)}
-                                className={`block w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activeSection === item.id
-                                        ? "text-primary bg-blue-50 dark:bg-blue-900/20"
-                                        : "hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800"
-                                    }`}
+                                href={`#${item.id}`}
+                                onClick={() => setIsMenuOpen(false)}
+                                className="px-3 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.12em] text-charcoal hover:bg-cream-muted hover:text-accent transition-colors"
                             >
                                 {item.label}
-                            </button>
+                            </a>
                         ))}
-                        <button
-                            onClick={toggleDark}
-                            className="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        <a
+                            href="#contact"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="mt-2 px-4 py-3 rounded-sm bg-charcoal text-cream text-xs font-bold uppercase tracking-[0.12em] text-center hover:bg-accent transition-colors"
                         >
-                            {isDark ? "☀️ Light Mode" : "🌙 Dark Mode"}
-                        </button>
+                            Let&apos;s Talk
+                        </a>
                     </div>
                 </div>
             )}
-        </nav>
+        </header>
     );
 }

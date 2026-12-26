@@ -1,59 +1,58 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
-
-/* ===== CUSTOM THEME (Tailwind v4 CSS-first config) ===== */
+/* ===== EDITORIAL DESIGN TOKENS (Tailwind v4 CSS-first config) ===== */
 @theme {
-  /* Colors */
-  --color-primary: #3B82F6;
-  --color-primary-dark: #2563EB;
-  --color-bg-light: #F8FAFC;
-  --color-bg-dark: #0F172A;
-  --color-surface-light: #FFFFFF;
-  --color-surface-dark: #1E293B;
-  --color-text-light: #334155;
-  --color-text-dark: #CBD5E1;
-  --color-heading-light: #1E293B;
-  --color-heading-dark: #F1F5F9;
+  --color-cream: #F5F2EE;
+  --color-cream-surface: #FFFFFF;
+  --color-cream-border: #E5DFD7;
+  --color-cream-muted: #EBE6DE;
+  --color-charcoal: #181818;
+  --color-charcoal-deep: #111111;
+  --color-charcoal-surface: #222222;
+  --color-charcoal-border: #2F2F2F;
+  --color-accent: #FF6B00;
+  --color-accent-hover: #E55D00;
+  --color-accent-soft: #FFF0E5;
+  --color-ink: #181818;
+  --color-ink-muted: #57534E;
 
-  /* Fonts */
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono-display: "Space Grotesk", system-ui, sans-serif;
+}
 
-  /* Animations */
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* ===== BASE ===== */
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
 
-  @keyframes float {
-
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-10px);
-    }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
+}
 
-  @keyframes fadeInUp {
-    0% {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 /* ===== SELECTION ===== */
 ::selection {
-  background: var(--color-primary);
-  color: white;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+/* ===== ACCESSIBLE FOCUS ===== */
+:is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* ===== SCROLLBAR ===== */
@@ -62,79 +61,117 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--color-cream);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #CFC8BE;
+  border-radius: 999px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #475569;
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A095;
 }
 
-/* ===== SCROLL REVEAL ===== */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+/* ===== HERO EDITORIAL OUTLINE STROKE ===== */
+.hero-display {
+  font-family: "Poppins", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.hero-text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
 }
 
-/* ===== TRANSITION DELAYS ===== */
-.anim-delay-100 {
-  transition-delay: 100ms;
+@media (min-width: 768px) {
+  .hero-text-stroke {
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92);
+  }
 }
 
-.anim-delay-200 {
-  transition-delay: 200ms;
+/* ===== SCROLLSPY NAVIGATION ===== */
+.nav-scrollspy a {
+  position: relative;
 }
 
-.anim-delay-300 {
-  transition-delay: 300ms;
+.nav-scrollspy a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
 }
 
-/* ===== GLOBAL BODY ===== */
-html {
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s, color 0.3s;
-  overflow-x: hidden;
-}
-
-/* ===== FIRST LETTER STYLE ===== */
-.first-letter-style::first-letter {
-  font-size: 3rem;
-  font-family: var(--font-display);
+.nav-scrollspy a[aria-current="true"] {
+  color: var(--color-accent);
   font-weight: 700;
-  float: left;
-  margin-right: 0.75rem;
-  line-height: 1;
 }
 
-/* ===== REDUCED MOTION ===== */
-@media (prefers-reduced-motion: reduce) {
+.nav-scrollspy a[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ===== MOTION (OPT-IN FOR REDUCED MOTION) ===== */
+.reveal-on-scroll {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .reveal-on-scroll {
-    opacity: 1;
-    transform: none;
-    transition: none;
+    opacity: 0;
+    translate: 0 24px;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    translate: 0 0;
   }
+
+  .anim-delay-100 {
+    transition-delay: 80ms;
+  }
+
+  .anim-delay-200 {
+    transition-delay: 160ms;
+  }
+
+  .anim-delay-300 {
+    transition-delay: 240ms;
+  }
+
+  .spin-slow {
+    animation: spin-badge 18s linear infinite;
+  }
+
+  .group:hover .spin-slow {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes spin-badge {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== SUBTLE CHECKERBOARD PATTERN FOR ABOUT SECTION ===== */
+.about-checker {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
+  background-size: 96px 96px;
+  background-position: 0 0, 0 48px, 48px -48px, -48px 0;
 }

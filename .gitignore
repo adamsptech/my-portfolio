@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 code.html
 screen.png
+
+# Local reference & private files (do not commit to public repo)
+career_profile.md
+Example/
+Picture/

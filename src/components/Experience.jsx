@@ -1,68 +1,157 @@
-import { EXPERIENCE } from '../data/experience';
+import { MapPin, GraduationCap } from 'lucide-react';
+import {
+    LEADERSHIP_HIGHLIGHT,
+    EXPERIENCE,
+    EDUCATION,
+} from '../data/experience';
 
 export default function Experience() {
     return (
-        <section className="py-20 bg-bg-light dark:bg-bg-dark" id="experience">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16 reveal-on-scroll">
-                    <h2 className="text-3xl md:text-4xl font-[Playfair_Display] font-bold text-heading-light dark:text-heading-dark mb-4">
-                        Experience
-                    </h2>
-                    <p className="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
-                        My professional journey through tech, education, and engineering.
+        <section
+            id="experience"
+            tabIndex={-1}
+            className="bg-charcoal text-cream py-24 md:py-28"
+        >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Header */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-on-scroll">
+                    <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent mb-2">
+                            Career Journey
+                        </p>
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-cream">
+                            Experience &amp; Leadership
+                        </h2>
+                    </div>
+                    <p className="text-sm text-stone-400 max-w-md">
+                        Hands-on enterprise IT operations, internal software automation, mobile engineering, and technical training.
                     </p>
                 </div>
 
-                <div className="relative">
-                    {/* Timeline line */}
-                    <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-700 md:-translate-x-px" />
+                {/* Leadership Spotlight Card (Trainer Lead Photo) */}
+                <article className="bg-charcoal-surface border border-charcoal-border rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 mb-14 reveal-on-scroll">
+                    <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[320px] bg-charcoal-deep">
+                        <img
+                            src={LEADERSHIP_HIGHLIGHT.image}
+                            alt={LEADERSHIP_HIGHLIGHT.imageAlt}
+                            width={1280}
+                            height={960}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-center"
+                        />
+                        <div
+                            aria-hidden="true"
+                            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-charcoal-deep/90 to-transparent"
+                        />
+                        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 text-xs font-semibold text-cream/95">
+                            <span className="inline-flex items-center gap-1.5 bg-charcoal-deep/75 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
+                                <MapPin className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+                                {LEADERSHIP_HIGHLIGHT.location}
+                            </span>
+                            <span className="bg-charcoal-deep/75 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
+                                {LEADERSHIP_HIGHLIGHT.period}
+                            </span>
+                        </div>
+                    </div>
 
-                    {EXPERIENCE.map((exp, i) => {
-                        const isLeft = i % 2 === 0;
-                        return (
-                            <div
-                                key={`${exp.role}-${i}`}
-                                className={`relative flex items-start mb-12 last:mb-0 reveal-on-scroll ${i === 0 ? "anim-delay-100" : i === 1 ? "anim-delay-200" : "anim-delay-300"
-                                    }`}
-                            >
-                                {/* Dot on timeline */}
-                                <div className="absolute left-6 md:left-1/2 w-4 h-4 -translate-x-1/2 mt-6 z-10">
-                                    <div className={`w-4 h-4 rounded-full border-4 ${exp.isCurrent
-                                            ? "border-primary bg-primary shadow-lg shadow-blue-500/50 animate-pulse-slow"
-                                            : "border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800"
-                                        }`} />
+                    <div className="lg:col-span-6 p-7 sm:p-9 lg:p-11 flex flex-col justify-center">
+                        <span className="inline-block w-fit px-3 py-1 rounded-full bg-accent text-white text-[11px] font-bold uppercase tracking-[0.12em] mb-4">
+                            {LEADERSHIP_HIGHLIGHT.badge}
+                        </span>
+                        <h3 className="text-2xl sm:text-3xl font-extrabold text-cream mb-1">
+                            {LEADERSHIP_HIGHLIGHT.role}
+                        </h3>
+                        <p className="text-sm font-semibold text-accent mb-4">
+                            {LEADERSHIP_HIGHLIGHT.company}
+                        </p>
+                        <p className="text-sm sm:text-base text-stone-300 leading-relaxed mb-7">
+                            {LEADERSHIP_HIGHLIGHT.summary}
+                        </p>
+
+                        <div className="grid grid-cols-3 gap-3">
+                            {LEADERSHIP_HIGHLIGHT.metrics.map((metric) => (
+                                <div
+                                    key={metric.label}
+                                    className="bg-charcoal rounded-2xl border border-white/10 p-3.5 sm:p-4"
+                                >
+                                    <div className="font-[Space_Grotesk] text-lg sm:text-xl font-bold text-cream">
+                                        {metric.value}
+                                    </div>
+                                    <div className="text-[11px] text-stone-400 mt-0.5 leading-snug">
+                                        {metric.label}
+                                    </div>
                                 </div>
+                            ))}
+                        </div>
+                    </div>
+                </article>
 
-                                {/* Card — desktop alternating, mobile always right */}
-                                <div className={`ml-14 md:ml-0 md:w-[calc(50%-2rem)] ${isLeft ? "md:mr-auto md:pr-0" : "md:ml-auto md:pl-0"
-                                    }`}>
-                                    <div className="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
-                                        <div className="flex items-center gap-3 mb-3">
-                                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm ${exp.isCurrent
-                                                    ? "bg-blue-100 dark:bg-blue-900/30 text-primary"
-                                                    : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
-                                                } group-hover:scale-110 transition-transform duration-300`}>
-                                                <i className={exp.icon} />
-                                            </div>
-                                            <span className={`text-xs font-bold px-3 py-1 rounded-full ${exp.isCurrent
-                                                    ? "bg-primary/10 text-primary"
-                                                    : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
-                                                }`}>
-                                                {exp.period}
-                                            </span>
-                                        </div>
-                                        <h3 className="text-lg font-bold text-heading-light dark:text-heading-dark group-hover:text-primary transition-colors">
-                                            {exp.role}
-                                        </h3>
-                                        <p className="text-sm text-primary/80 font-medium mb-2">{exp.company}</p>
-                                        <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                                            {exp.description}
-                                        </p>
+                {/* Architectural Experience Rows */}
+                <div className="divide-y divide-white/10 border-y border-white/10">
+                    {EXPERIENCE.map((item) => (
+                        <div
+                            key={`${item.role}-${item.period}`}
+                            className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start group hover:bg-white/[0.02] transition-colors px-2 -mx-2 rounded-xl reveal-on-scroll"
+                        >
+                            {/* Period */}
+                            <div className="md:col-span-3 flex items-center gap-2.5 pt-0.5">
+                                <span
+                                    aria-hidden="true"
+                                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                                        item.isCurrent ? 'bg-accent' : 'bg-stone-600'
+                                    }`}
+                                />
+                                <div>
+                                    <div className="font-[Space_Grotesk] text-sm font-bold text-cream">
+                                        {item.period}
+                                    </div>
+                                    <div className="text-xs text-stone-500 mt-0.5">
+                                        {item.location}
                                     </div>
                                 </div>
                             </div>
-                        );
-                    })}
+
+                            {/* Role & Company */}
+                            <div className="md:col-span-4">
+                                <h3 className="text-lg font-extrabold text-cream group-hover:text-accent transition-colors">
+                                    {item.role}
+                                </h3>
+                                <p className="text-sm font-medium text-stone-400 mt-0.5">
+                                    {item.company}
+                                </p>
+                            </div>
+
+                            {/* Summary */}
+                            <div className="md:col-span-5">
+                                <p className="text-sm text-stone-300 leading-relaxed">
+                                    {item.description}
+                                </p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Education Bar */}
+                <div className="mt-12 bg-charcoal-surface border border-charcoal-border rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 reveal-on-scroll">
+                    <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-accent/15 text-accent flex items-center justify-center shrink-0">
+                            <GraduationCap className="w-6 h-6" aria-hidden="true" />
+                        </div>
+                        <div>
+                            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                                Education
+                            </p>
+                            <h3 className="text-lg font-extrabold text-cream">
+                                {EDUCATION.degree}
+                            </h3>
+                            <p className="text-sm text-stone-400">
+                                {EDUCATION.institution} · {EDUCATION.location}
+                            </p>
+                        </div>
+                    </div>
+                    <span className="font-[Space_Grotesk] text-sm font-bold text-accent bg-charcoal px-4 py-2 rounded-full border border-white/10 w-fit">
+                        {EDUCATION.period}
+                    </span>
                 </div>
             </div>
         </section>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFEAE3"/>
+      <stop offset="1" stop-color="#E4DDD3"/>
+    </linearGradient>
+    <filter id="shadow" x="40" y="34" width="880" height="580" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#181818" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="960" height="640" fill="url(#bg)"/>
+  <circle cx="880" cy="80" r="180" fill="#FF6B00" fill-opacity="0.08"/>
+  <circle cx="90" cy="590" r="160" fill="#181818" fill-opacity="0.04"/>
+
+  <!-- Browser Window -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="54" width="832" height="532" rx="22" fill="#FFFFFF" stroke="#E5DFD7" stroke-width="1.5"/>
+  </g>
+
+  <!-- Window Header -->
+  <rect x="64" y="54" width="832" height="56" rx="22" fill="#FAF8F5"/>
+  <rect x="64" y="88" width="832" height="22" fill="#FAF8F5"/>
+  <line x1="64" y1="110" x2="896" y2="110" stroke="#EAE4DC"/>
+  <circle cx="96" cy="82" r="6" fill="#E5DFD7"/>
+  <circle cx="118" cy="82" r="6" fill="#E5DFD7"/>
+  <circle cx="140" cy="82" r="6" fill="#E5DFD7"/>
+
+  <rect x="176" y="70" width="24" height="24" rx="6" fill="#FF6B00"/>
+  <rect x="182" y="76" width="5" height="12" rx="1.5" fill="#FFFFFF"/>
+  <rect x="189" y="80" width="5" height="8" rx="1.5" fill="#FFFFFF" fill-opacity="0.8"/>
+  <text x="212" y="87" fill="#181818" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.3">Modular Report Studio</text>
+
+  <!-- Export Buttons -->
+  <rect x="692" y="68" width="84" height="28" rx="14" fill="#FFF0E5" stroke="#FFD6BA"/>
+  <text x="734" y="86" fill="#E55D00" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PDF SHA</text>
+  <rect x="786" y="68" width="84" height="28" rx="14" fill="#181818"/>
+  <text x="828" y="86" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">EXPORT XLSX</text>
+
+  <!-- Left Block Sidebar -->
+  <rect x="64" y="110" width="188" height="476" fill="#FBF9F6"/>
+  <line x1="252" y1="110" x2="252" y2="586" stroke="#EAE4DC"/>
+  <text x="88" y="146" fill="#8C8378" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">BLOCKS</text>
+
+  <!-- Sidebar Block Items -->
+  <g>
+    <rect x="84" y="164" width="148" height="48" rx="12" fill="#FFFFFF" stroke="#FF6B00" stroke-width="1.5"/>
+    <rect x="98" y="176" width="24" height="24" rx="7" fill="#FFF0E5"/>
+    <rect x="104" y="185" width="4" height="9" rx="1" fill="#FF6B00"/>
+    <rect x="110" y="181" width="4" height="13" rx="1" fill="#FF6B00"/>
+    <rect x="116" y="187" width="4" height="7" rx="1" fill="#FF6B00"/>
+    <text x="134" y="192" fill="#181818" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Bar Chart</text>
+  </g>
+  <g>
+    <rect x="84" y="224" width="148" height="48" rx="12" fill="#FFFFFF" stroke="#EAE4DC"/>
+    <rect x="98" y="236" width="24" height="24" rx="7" fill="#F5F2EE"/>
+    <rect x="104" y="243" width="12" height="10" rx="2" stroke="#57534E" stroke-width="1.5"/>
+    <text x="134" y="252" fill="#44403C" font-family="system-ui, sans-serif" font-size="13" font-weight="600">KPI Tiles</text>
+  </g>
+  <g>
+    <rect x="84" y="284" width="148" height="48" rx="12" fill="#FFFFFF" stroke="#EAE4DC"/>
+    <rect x="98" y="296" width="24" height="24" rx="7" fill="#F5F2EE"/>
+    <line x1="104" y1="304" x2="116" y2="304" stroke="#57534E" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="104" y1="310" x2="112" y2="310" stroke="#57534E" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="134" y="312" fill="#44403C" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Data Table</text>
+  </g>
+  <g>
+    <rect x="84" y="344" width="148" height="48" rx="12" fill="#FFFFFF" stroke="#EAE4DC"/>
+    <rect x="98" y="356" width="24" height="24" rx="7" fill="#F5F2EE"/>
+    <circle cx="110" cy="368" r="5.5" stroke="#57534E" stroke-width="1.5"/>
+    <text x="134" y="372" fill="#44403C" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Audit Seal</text>
+  </g>
+
+  <!-- RBAC Badge in Sidebar -->
+  <rect x="84" y="498" width="148" height="62" rx="12" fill="#181818"/>
+  <circle cx="106" cy="529" r="10" fill="#FF6B00"/>
+  <path d="M102 529l2.6 2.6L110 526" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="126" y="524" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SQLite RBAC</text>
+  <text x="126" y="540" fill="#A8A29E" font-family="system-ui, sans-serif" font-size="10">Offline Ready</text>
+
+  <!-- Center Report Canvas -->
+  <rect x="282" y="138" width="584" height="418" rx="16" fill="#F5F2EE" stroke="#E5DFD7"/>
+
+  <!-- White Sheet inside Canvas -->
+  <rect x="306" y="160" width="536" height="374" rx="12" fill="#FFFFFF" stroke="#EAE4DC"/>
+
+  <!-- KPI Row -->
+  <rect x="328" y="182" width="154" height="76" rx="10" fill="#FAF8F5" stroke="#EAE4DC"/>
+  <rect x="344" y="198" width="54" height="8" rx="4" fill="#CFC8BE"/>
+  <text x="344" y="236" fill="#181818" font-family="system-ui, sans-serif" font-size="24" font-weight="800">98.4%</text>
+  <circle cx="458" cy="204" r="6" fill="#FF6B00"/>
+
+  <rect x="497" y="182" width="154" height="76" rx="10" fill="#FAF8F5" stroke="#EAE4DC"/>
+  <rect x="513" y="198" width="62" height="8" rx="4" fill="#CFC8BE"/>
+  <text x="513" y="236" fill="#181818" font-family="system-ui, sans-serif" font-size="24" font-weight="800">1,240</text>
+  <circle cx="627" cy="204" r="6" fill="#181818"/>
+
+  <rect x="666" y="182" width="154" height="76" rx="10" fill="#181818"/>
+  <rect x="682" y="198" width="56" height="8" rx="4" fill="#525252"/>
+  <text x="682" y="236" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Verified</text>
+  <circle cx="796" cy="204" r="6" fill="#22C55E"/>
+
+  <!-- Bar Chart Card -->
+  <rect x="328" y="278" width="323" height="232" rx="12" fill="#FAF8F5" stroke="#EAE4DC"/>
+  <text x="350" y="308" fill="#181818" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Monthly Throughput</text>
+  <line x1="350" y1="352" x2="629" y2="352" stroke="#EBE5DC" stroke-dasharray="4 4"/>
+  <line x1="350" y1="402" x2="629" y2="402" stroke="#EBE5DC" stroke-dasharray="4 4"/>
+  <line x1="350" y1="452" x2="629" y2="452" stroke="#EBE5DC"/>
+
+  <rect x="360" y="396" width="28" height="88" rx="6" fill="#181818"/>
+  <rect x="404" y="362" width="28" height="122" rx="6" fill="#FF6B00"/>
+  <rect x="448" y="410" width="28" height="74" rx="6" fill="#D6CEC4"/>
+  <rect x="492" y="346" width="28" height="138" rx="6" fill="#181818"/>
+  <rect x="536" y="330" width="28" height="154" rx="6" fill="#FF6B00"/>
+  <rect x="580" y="376" width="28" height="108" rx="6" fill="#D6CEC4"/>
+
+  <!-- Right Notes / Audit Card -->
+  <rect x="666" y="278" width="154" height="232" rx="12" fill="#FAF8F5" stroke="#EAE4DC"/>
+  <rect x="684" y="298" width="76" height="9" rx="4.5" fill="#181818"/>
+  <rect x="684" y="324" width="118" height="7" rx="3.5" fill="#D6CEC4"/>
+  <rect x="684" y="340" width="102" height="7" rx="3.5" fill="#E5DFD7"/>
+  <rect x="684" y="356" width="112" height="7" rx="3.5" fill="#E5DFD7"/>
+  <rect x="684" y="388" width="118" height="44" rx="8" fill="#FFF0E5" stroke="#FFD6BA"/>
+  <text x="743" y="414" fill="#E55D00" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">SHA-256 OK</text>
+  <rect x="684" y="446" width="118" height="44" rx="8" fill="#FFFFFF" stroke="#E5DFD7"/>
+  <rect x="698" y="460" width="46" height="6" rx="3" fill="#CFC8BE"/>
+  <rect x="698" y="472" width="78" height="6" rx="3" fill="#E5DFD7"/>
+</svg>
